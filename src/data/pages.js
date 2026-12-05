@@ -764,4 +764,279 @@ export const pages = {
       },
     ],
   },
+  'anaokulu-ingilizce-egitimi': {
+    slug: 'anaokulu-ingilizce-egitimi',
+    title: 'Anaokulu İngilizce Eğitimi (4-5-6 Yaş)',
+    group: 'egitim',
+    subtitle: 'Küçük Yaşta Büyük Bir Başlangıç: 4, 5 ve 6 Yaş Çocuklar İçin İngilizce Eğitimi',
+    description:
+      '4, 5 ve 6 yaş çocuklara özel Baby Group İngilizce eğitimi: 8 ay, haftada 2 gün, konuşma ve dinleme ağırlıklı, yerli veya yabancı öğretmenlerle. Samandıra İngiliz Kültür.',
+    lead: [
+      'İngilizceyi öğrenmenin ötesinde, İngilizceyle büyüyen bir nesil!',
+      'Çocukluk dönemi, yeni bir dilin sesleriyle tanışmak ve iletişim becerilerini geliştirmek için önemli bir fırsattır. Özellikle 4, 5 ve 6 yaş döneminde çocukların merak duygusu, taklit etme becerileri ve keşfetme isteği, yabancı dil öğrenimini destekleyen önemli unsurlardır.',
+      'Samandıra İngiliz Kültür olarak okul öncesi yaş grubuna özel hazırladığımız Baby Group İngilizce Eğitim Programı ile çocukların İngilizceyi doğal, eğlenceli ve yaşlarına uygun bir öğrenme ortamında keşfetmelerini hedefliyoruz.',
+    ],
+    blocks: [
+      {
+        t: 'facts',
+        rows: [
+          {
+            label: 'Yaş grubu',
+            value: '4, 5 ve 6 yaş',
+          },
+          {
+            label: 'Eğitim süresi',
+            value: '8 ay',
+          },
+          {
+            label: 'Haftalık eğitim',
+            value: '2 gün',
+          },
+          {
+            label: 'Günlük eğitim',
+            value: '2 ders saati',
+          },
+          {
+            label: 'Haftalık toplam',
+            value: '4 ders saati',
+          },
+          {
+            label: 'Aylık ortalama',
+            value: '16 ders saati',
+          },
+          {
+            label: 'Bir dersin süresi',
+            value: '40 dakika',
+          },
+          {
+            label: 'Eğitim içeriği',
+            value: 'Konuşma ve dinleme ağırlıklı',
+          },
+          {
+            label: 'Eğitmen kadrosu',
+            value: 'Yerli veya yabancı İngilizce öğretmenleri',
+          },
+        ],
+      },
+      {
+        t: 'h',
+        l: 3,
+        x: 'Baby Group İngilizce Eğitimi Nedir?',
+      },
+      {
+        t: 'p',
+        x: 'Baby Group, 4, 5 ve 6 yaş grubundaki çocukların gelişim özelliklerine uygun olarak planlanan, konuşma ve dinleme ağırlıklı bir İngilizce eğitim programıdır.',
+      },
+      {
+        t: 'p',
+        x: 'Geleneksel ezber yöntemleri yerine çocukların dili duyarak, tekrar ederek, etkileşim kurarak ve günlük yaşamla ilişkilendirerek öğrenmeleri amaçlanır.',
+      },
+      {
+        t: 'p',
+        x: 'Bu eğitim modelinde İngilizce, yalnızca öğrenilmesi gereken bir ders değil, çocuğun kendisini ifade edebileceği yeni bir iletişim aracıdır.',
+      },
+      {
+        t: 'h',
+        l: 3,
+        x: 'Samandıra İngiliz Kültür Baby Group Eğitim Programı',
+      },
+      {
+        t: 'p',
+        x: 'Çocukların yaşlarına ve dikkat sürelerine uygun olarak hazırlanan eğitim programımız, düzenli ve sürdürülebilir bir öğrenme süreci sunmayı hedefler.',
+      },
+      {
+        t: 'p',
+        x: 'Düzenli ders programı sayesinde çocukların İngilizceyle sürekli temas kurmaları, öğrendiklerini pekiştirmeleri ve yabancı dile karşı olumlu bir yaklaşım geliştirmeleri hedeflenmektedir.',
+      },
+      {
+        t: 'h',
+        l: 3,
+        x: 'Çocuklar İngilizceyi Nasıl Öğreniyor?',
+      },
+      {
+        t: 'p',
+        x: 'Okul öncesi İngilizce eğitiminde en önemli unsurlardan biri, öğrenme sürecinin çocukların dünyasına uyarlanmasıdır. Bu yaş grubunda soyut dil bilgisi kurallarından ziyade sesler, görseller, hareketler ve iletişim ön plana çıkar.',
+      },
+      {
+        t: 'p',
+        x: 'Baby Group eğitiminde kullanılabilecek yaşa uygun öğrenme etkinlikleri şunlardır:',
+      },
+      {
+        t: 'ul',
+        items: [
+          'İngilizce şarkılar ve ritim çalışmaları',
+          'Görsel kartlarla kelime öğrenimi',
+          'Eğitici oyunlar ve grup etkinlikleri',
+          'İngilizce hikâye anlatımları',
+          'Dinleme ve tekrar çalışmaları',
+          'Günlük yaşam temalı konuşma etkinlikleri',
+          'Renkler, sayılar, hayvanlar ve nesneler',
+          'Temel İngilizce iletişim kalıpları',
+        ],
+      },
+      {
+        t: 'p',
+        x: 'Bu yaklaşım, çocukların İngilizceyi bir zorunluluk olarak değil, keşfetmekten keyif aldıkları bir deneyim olarak görmelerini destekler.',
+      },
+      {
+        t: 'h',
+        l: 3,
+        x: 'Neden 4, 5 ve 6 Yaşında İngilizce Eğitimine Başlanmalı?',
+      },
+      {
+        t: 'p',
+        x: 'Erken yaşta yabancı dille tanışmak, çocukların farklı seslere ve iletişim biçimlerine alışmalarına yardımcı olabilir. Bu dönemde verilen yaşa uygun İngilizce eğitimi, ilerleyen yıllardaki dil öğrenme süreçleri için bir temel oluşturabilir.',
+      },
+      {
+        t: 'p',
+        x: 'Erken yaş İngilizce eğitiminin desteklediği başlıca beceriler:',
+      },
+      {
+        t: 'ul',
+        items: [
+          'İngilizce sesleri tanıma ve ayırt etme',
+          'Dinleme ve anlama becerileri',
+          'Temel İngilizce kelime dağarcığı',
+          'Yabancı dilde kendini ifade etme isteği',
+          'Telaffuz farkındalığı',
+          'İletişim kurma özgüveni',
+          'Farklı dillere ve kültürlere karşı merak',
+        ],
+      },
+      {
+        t: 'p',
+        x: 'Burada temel hedef, çocukların kısa sürede kusursuz İngilizce konuşması değil, yabancı dile karşı güçlü ve olumlu bir temel geliştirmesidir.',
+      },
+      {
+        t: 'h',
+        l: 3,
+        x: 'Konuşma ve Dinleme Odaklı İngilizce Eğitimi',
+      },
+      {
+        t: 'p',
+        x: 'Samandıra İngiliz Kültür Baby Group programının merkezinde konuşma ve dinleme becerileri yer alır.',
+      },
+      {
+        t: 'p',
+        x: 'Çocukların İngilizce kelimeleri yalnızca tanımaları değil, uygun bağlamlarda anlamlandırmaları ve kullanmaya başlamaları hedeflenir.',
+      },
+      {
+        t: 'p',
+        x: 'Yerli veya yabancı İngilizce öğretmenleri eşliğinde gerçekleştirilen derslerde çocukların İngilizceyi duymaları, öğretmenleriyle etkileşim kurmaları ve öğrendikleri temel ifadeleri kullanmaları desteklenir.',
+      },
+      {
+        t: 'h',
+        l: 3,
+        x: '8 Aylık Eğitimle Düzenli ve Sürdürülebilir Öğrenme',
+      },
+      {
+        t: 'p',
+        x: 'Yabancı dil öğreniminde süreklilik önemli bir yere sahiptir. Bu nedenle Baby Group eğitim programımız 8 aylık bir süreç olarak planlanmaktadır.',
+      },
+      {
+        t: 'p',
+        x: 'Haftanın iki günü gerçekleştirilen dersler, çocukların günlük yaşam düzenine uyum sağlarken İngilizceyle düzenli olarak temas etmelerine olanak tanır.',
+      },
+      {
+        t: 'p',
+        x: 'Her biri 40 dakika süren dersler, çocukların yaş özellikleri ve öğrenme ihtiyaçları dikkate alınarak yapılandırılır.',
+      },
+      {
+        t: 'p',
+        x: 'Bu süreçte çocukların kendi öğrenme hızlarına uygun biçimde gelişmeleri, öğrendiklerini pekiştirmeleri ve İngilizceyle bağ kurmaları amaçlanır.',
+      },
+      {
+        t: 'h',
+        l: 3,
+        x: 'Samandıra ve Çevresinde Okul Öncesi İngilizce Kursu',
+      },
+      {
+        t: 'p',
+        x: 'Samandıra, Sancaktepe, Sultanbeyli, Çekmeköy ve Ümraniye bölgelerinde çocukları için İngilizce kursu arayan aileler için yaşa uygun eğitim programı seçmek büyük önem taşır.',
+      },
+      {
+        t: 'p',
+        x: 'Samandıra İngiliz Kültür, okul öncesi çocukların ihtiyaçlarına yönelik Baby Group eğitim programıyla yabancı dil öğrenimine erken yaşta başlangıç yapmak isteyen ailelere bir eğitim seçeneği sunmaktadır.',
+      },
+      {
+        t: 'h',
+        l: 3,
+        x: 'Sıkça Sorulan Sorular',
+      },
+      {
+        t: 'h',
+        l: 5,
+        x: 'Çocuklar İngilizce eğitimine kaç yaşında başlayabilir?',
+      },
+      {
+        t: 'p',
+        x: 'Baby Group eğitim programımız 4, 5 ve 6 yaş grubundaki çocuklara yöneliktir.',
+      },
+      {
+        t: 'h',
+        l: 5,
+        x: 'Çocuğumun önceden İngilizce bilmesi gerekiyor mu?',
+      },
+      {
+        t: 'p',
+        x: 'Programın amacı çocukların yaşlarına uygun biçimde İngilizceyle tanışmalarını ve temel dil becerilerini geliştirmelerini desteklemektir. Başlangıç koşulları hakkında kurumumuzdan bilgi alabilirsiniz.',
+      },
+      {
+        t: 'h',
+        l: 5,
+        x: 'Baby Group İngilizce eğitimi kaç ay sürüyor?',
+      },
+      {
+        t: 'p',
+        x: 'Eğitim programı 8 ay olarak planlanmaktadır.',
+      },
+      {
+        t: 'h',
+        l: 5,
+        x: 'Haftada kaç gün İngilizce eğitimi veriliyor?',
+      },
+      {
+        t: 'p',
+        x: 'Haftanın iki günü, her eğitim gününde iki ders saati olmak üzere haftalık toplam dört ders saati eğitim gerçekleştirilmektedir.',
+      },
+      {
+        t: 'h',
+        l: 5,
+        x: 'Bir İngilizce dersi kaç dakika sürüyor?',
+      },
+      {
+        t: 'p',
+        x: 'Her ders 40 dakika sürmektedir.',
+      },
+      {
+        t: 'h',
+        l: 5,
+        x: 'Derslerde hangi becerilere ağırlık veriliyor?',
+      },
+      {
+        t: 'p',
+        x: 'Eğitim programı ağırlıklı olarak İngilizce konuşma, dinleme, anlama ve temel iletişim becerilerinin geliştirilmesine odaklanmaktadır.',
+      },
+      {
+        t: 'h',
+        l: 5,
+        x: 'Dersleri yabancı öğretmenler mi veriyor?',
+      },
+      {
+        t: 'p',
+        x: 'Eğitimler yerli veya yabancı İngilizce öğretmenleri tarafından gerçekleştirilmektedir.',
+      },
+    ],
+    highlights: [
+      {
+        title: 'Geleceğin İlk Cümlesi Bugün Kurulur!',
+        text: [
+          'Her yeni kelime, çocuğunuzun dünyasında yeni bir keşfin başlangıcıdır.',
+          'Samandıra İngiliz Kültür Baby Group eğitim programıyla çocuğunuzun İngilizceyi erken yaşta keşfetmesine, yeni bir dilde kendisini ifade etmeye başlamasına ve gelecekteki öğrenme yolculuğuna güçlü bir temel oluşturmasına destek olun.',
+          '4, 5 ve 6 yaş çocuklara özel Baby Group İngilizce eğitim programımız hakkında detaylı bilgi almak ve kayıt koşullarını öğrenmek için bizimle iletişime geçin.',
+          'Samandıra İngiliz Kültür | Geleceğe Küçük Yaşta, Büyük Bir Adım.',
+        ],
+      },
+    ],
+  },
 };

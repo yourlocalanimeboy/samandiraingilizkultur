@@ -25,7 +25,7 @@ Yayına almak için `npm run build` komutu `dist/` klasörünü üretir (`npm ru
 | `/hakkimizda`, `/neden-biz`, `/referanslar`, `/iletisim` | Kurumsal sayfalar |
 | `/yds`, `/bulats`, `/fce`, `/gmat`, `/proficiency`, `/ielts`, `/toefl`, `/toeic` | Sınav eğitimleri |
 | `/yetiskinler-icin-genel-ingilizce-kursu`, `/cocuklar-icin-genel-ingilizce-yaz-okulu`, `/cocuklar-icin-genel-ingilizce-kis-okulu`, `/konusma-ve-is-ingilizcesi` | İngilizce eğitimleri |
-| `/seviye-belirleme-testi` | 51 soruluk seviye belirleme sınavı |
+| `/seviye-belirleme-testi` | 30 soruluk seviye belirleme sınavı (puanlama + isteğe bağlı WhatsApp) |
 
 ## İçeriği değiştirme
 
@@ -73,7 +73,7 @@ yönlenmesi gerekir; bunun için hazır dosyalar `public/` içindedir:
 * TOEFL'ın açılımı kaynakta yanlış yazılmıştı ("Scholastic Apitude Test" – bu SAT'tır); **Test of English as a Foreign Language** olarak düzeltildi.
 * TOEIC ve GMAT sayfalarına kaynakta yanlışlıkla yapıştırılmış FCE metinleri çıkarıldı.
 * "Anasyafa" yazım hatası "Anasayfa" olarak düzeltildi.
-* WhatsApp numarası kaynak sitedeki eklentiden alındı (`905011339536`).
+* Telefon ve WhatsApp numarası `src/data/site.js` içindedir (`+90 501 625 95 36` / `905016259536`).
 
 ## Lisans / atıf
 

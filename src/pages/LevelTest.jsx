@@ -1,22 +1,24 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { WhatsApp } from '../components/Icons';
 import PageHero from '../components/PageHero';
 import { FormMessage, SubmitButton, TextInput } from '../components/ui/FormControls';
-import { PER_PAGE, questions } from '../data/levelTest';
+import { DURATION_MIN, PER_PAGE, levelFor, questions } from '../data/levelTest';
 import { site } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { submitForm } from '../lib/submit';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const perPage = Number(PER_PAGE) || 10;
+const perPage = PER_PAGE;
 const pageCount = Math.ceil(questions.length / perPage);
 
-// Level test, same flow as the original: contact details -> questions (10 per page) -> done.
-// No scoring happens in the browser: the answers are sent with the form (see src/lib/submit.js).
+// Seviye testi: iletişim bilgileri -> sorular (sayfa başına 10) -> sonuç.
+// Puanlama tarayıcıda yapılır; cevaplar ayrıca forma eklenir (bkz. src/lib/submit.js).
+// Sonucu WhatsApp'a göndermek ziyaretçinin isteğine bağlıdır (wa.me bağlantısı, otomatik gönderim yok).
 export default function LevelTest() {
   usePageMeta(
     'Seviye Belirleme Testi - Samandıra Dil Kursu',
-    'Ücretsiz İngilizce seviye belirleme sınavı. Sonuçlarınız değerlendirildikten sonra size ulaşacağız.',
+    'Ücretsiz İngilizce seviye belirleme sınavı. 30 soru, sonucunuz test bitince ekranda görünür.',
   );
 
   const [step, setStep] = useState('info'); // 'info' | 'quiz' | 'done'
@@ -24,6 +26,7 @@ export default function LevelTest() {
   const [answers, setAnswers] = useState({});
   const [page, setPage] = useState(0);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
+  const [result, setResult] = useState(null);
   const card = useRef(null);
 
   const toTop = () => card.current?.scrollIntoView({ block: 'start' });
@@ -53,12 +56,23 @@ export default function LevelTest() {
       setPage((p) => p + 1);
       return setTimeout(toTop, 0);
     }
+    const score = questions.filter((q) => answers[q.id] === q.answer).length;
+    const level = levelFor(score);
     setStatus({ type: 'loading', message: '' });
     try {
       await submitForm('seviye-belirleme', {
         ...info,
-        answers: questions.map((q) => ({ id: q.id, question: q.text, answer: q.options[answers[q.id]] })),
+        score,
+        total: questions.length,
+        level: `${level.code} - ${level.name}`,
+        answers: questions.map((q) => ({
+          id: q.id,
+          question: q.text,
+          answer: q.options[answers[q.id]],
+          correct: answers[q.id] === q.answer,
+        })),
       });
+      setResult({ score, level });
       setStatus({ type: 'idle', message: '' });
       setStep('done');
       setTimeout(toTop, 0);
@@ -66,6 +80,12 @@ export default function LevelTest() {
       setStatus({ type: 'error', message: 'Bir sorun oluştu. Lütfen tekrar deneyin veya bizi arayın.' });
     }
   };
+
+  const waLink = result
+    ? `${site.whatsapp}?text=${encodeURIComponent(
+        `Merhaba, ${info.name} ben. Samandıra İngiliz Kültür seviye belirleme testini çözdüm. Puanım: ${result.score}/${questions.length}, tahmini seviyem: ${result.level.code} (${result.level.name}). Telefon: ${info.phone}. Bilgi almak istiyorum.`,
+      )}`
+    : site.whatsapp;
 
   const back = () => {
     setStatus({ type: 'idle', message: '' });
@@ -84,7 +104,8 @@ export default function LevelTest() {
               <div className="space-y-3">
                 <h2 className="text-2xl font-medium text-white lg:text-4xl">İletişim bilgileriniz</h2>
                 <p className="text-white/80 lg:text-lg">
-                  Sınava başlamak için bilgilerinizi girin. Sonuçlarınız değerlendirildikten sonra size ulaşacağız.
+                  Sınava başlamak için bilgilerinizi girin. Test {questions.length} sorudur ve her soruda tek doğru
+                  cevap vardır. Önerilen süre {DURATION_MIN} dakikadır; sözlük veya çeviri aracı kullanmayın.
                 </p>
               </div>
               <div className="space-y-2">
@@ -178,7 +199,10 @@ export default function LevelTest() {
                                 aria-hidden="true"
                                 className={`h-4 w-4 flex-shrink-0 rounded-full border ${checked ? 'border-white bg-flag' : 'border-navy/40'}`}
                               />
-                              {opt}
+                              <span className={`font-medium ${checked ? 'text-white' : 'text-flag'}`}>
+                                {'ABCDE'[oi]})
+                              </span>
+                              <span>{opt}</span>
                             </label>
                           );
                         })}
@@ -212,11 +236,41 @@ export default function LevelTest() {
             </div>
           )}
 
-          {step === 'done' && (
+          {step === 'done' && result && (
             <div role="status" className="space-y-6 rounded-[32px] bg-royal p-8 text-white sm:p-12 lg:p-16">
-              <h2 className="text-3xl font-medium lg:text-5xl">Seviye belirleme sınavı başarıyla tamamlandı.</h2>
-              <p className="text-xl text-white/90 lg:text-3xl">Sonuç için sizinle iletişime geçeceğiz!</p>
-              <div className="flex flex-col gap-3 pt-4 sm:flex-row">
+              <h2 className="text-3xl font-medium lg:text-5xl">Seviye belirleme testi tamamlandı.</h2>
+              <div className="flex flex-col gap-4 rounded-3xl bg-white/10 p-6 sm:flex-row sm:items-center sm:gap-8">
+                <div className="text-5xl font-bold lg:text-7xl">
+                  {result.score}
+                  <span className="text-2xl font-medium text-white/70 lg:text-4xl"> / {questions.length}</span>
+                </div>
+                <div>
+                  <p className="text-sm text-white/70 lg:text-base">Tahmini seviyeniz</p>
+                  <p className="text-2xl font-medium lg:text-3xl">
+                    {result.level.code} · {result.level.name}
+                  </p>
+                  <p className="text-white/80">{result.level.tr}</p>
+                </div>
+              </div>
+              <p className="text-sm text-white/70 lg:text-base">
+                Bu sonuç yalnızca dil bilgisi ve kelime bilgisini ölçen kısa bir testin tahmini değeridir; kesin
+                seviyeniz konuşma, dinleme ve yazma değerlendirmesiyle netleşir.
+              </p>
+              <div className="space-y-3 border-t border-white/20 pt-6">
+                <p className="text-lg lg:text-2xl">
+                  İsterseniz sonucunuzu WhatsApp üzerinden bizimle paylaşabilirsiniz.
+                </p>
+                <a
+                  href={waLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 rounded-full bg-[#25D366] px-8 py-3.5 font-medium leading-none text-white transition-opacity hover:opacity-90 lg:text-xl"
+                >
+                  <WhatsApp className="h-6 w-6 fill-current" />
+                  WhatsApp ile sonucumu gönder
+                </a>
+              </div>
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                 <Link
                   to="/"
                   className="rounded-full bg-white px-8 py-3.5 text-center font-medium leading-none text-royal transition-opacity hover:opacity-90 lg:text-xl"

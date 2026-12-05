@@ -5,11 +5,11 @@ export const site = {
   longName: 'Özel Samandıra İngiliz Kültür Yabancı Dil Kursu',
   tagline:
     'Yabancı dil eğitiminde kaliteyi ön planda tutarak, öğrencilerimize güvenilir ve etkili bir öğrenme süreci sunuyor, hedeflerine ulaşmalarına profesyonel destek sağlıyoruz.',
-  phone: '0501 133 95 36',
-  phoneHref: 'tel:05011339536',
+  phone: '+90 (501) 625 95 36',
+  phoneHref: 'tel:+905016259536',
   email: 'info@samandiraingilizkultur.com',
   address: 'Eyüp Sultan Mah, Osmangazi Cd No: 110 K:1, 34885 Sancaktepe/İstanbul, Türkiye',
-  whatsapp: 'https://wa.me/905011339536',
+  whatsapp: 'https://wa.me/905016259536',
   instagram: 'https://www.instagram.com/samandiraingilizkultur',
   mapEmbed:
     'https://maps.google.com/maps?q=Ey%C3%BCp%20Sultan%20Mah%2C%20Osmangazi%20Cd%20No%3A%20110%20K%3A1%2C%2034885%20Sancaktepe%2F%C4%B0stanbul%2C%20T%C3%BCrkiye&t=m&z=16&output=embed&iwloc=near',
@@ -35,6 +35,7 @@ export const courses = [
   { slug: 'yetiskinler-icin-genel-ingilizce-kursu', name: 'Yetişkinler için Genel İngilizce Kursu' },
   { slug: 'cocuklar-icin-genel-ingilizce-yaz-okulu', name: 'Çocuklar İçin Genel İngilizce Yaz Okulu' },
   { slug: 'cocuklar-icin-genel-ingilizce-kis-okulu', name: 'Çocuklar İçin Genel İngilizce Kış Okulu' },
+  { slug: 'anaokulu-ingilizce-egitimi', name: 'Anaokulu İngilizce (4-5-6 Yaş)' },
   { slug: 'konusma-ve-is-ingilizcesi', name: 'Konuşma ve İş İngilizcesi' },
 ];
 

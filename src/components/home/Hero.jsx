@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { banners, hero } from '../../data/home';
 import { site } from '../../data/site';
 import { prefersReducedMotion } from '../../hooks/useInView';
-import StepControl from '../ui/StepControl';
+import { Arrow } from '../Icons';
 
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 5000;
 
 export default function Hero({ ready }) {
   const [step, setStep] = useState(0);
@@ -21,9 +21,13 @@ export default function Hero({ ready }) {
   // Banners advance by themselves until the visitor hovers, focuses or uses the controls.
   useEffect(() => {
     if (paused || prefersReducedMotion()) return;
-    const t = setTimeout(() => setStep((s) => (s + 1) % banners.length), AUTOPLAY_MS);
+    const t = setTimeout(() => setStep((s) => (s + 1) % count), AUTOPLAY_MS);
     return () => clearTimeout(t);
   }, [step, paused]);
+
+  const count = banners.length;
+  const go = (n) => setStep((n + count) % count);
+  const animate = !paused && !prefersReducedMotion();
 
   const line = (text, i) => (
     <div key={i} className="relative overflow-hidden" style={{ padding: '0.12em 0', margin: '-0.12em 0' }}>
@@ -94,6 +98,23 @@ export default function Hero({ ready }) {
             })}
           </div>
 
+          {[
+            { dir: -1, label: 'Önceki duyuru', pos: 'left-3 sm:left-5 lg:left-8', icon: 'rotate-180' },
+            { dir: 1, label: 'Sonraki duyuru', pos: 'right-3 sm:right-5 lg:right-8', icon: '' },
+          ].map((a) => (
+            <button
+              key={a.dir}
+              type="button"
+              onClick={() => go(step + a.dir)}
+              aria-label={a.label}
+              className={`group absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-flag shadow-xl shadow-black/30 ring-4 ring-white/30 transition-all duration-300 hover:scale-110 hover:bg-flag hover:text-white hover:ring-flag/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-14 sm:w-14 lg:h-16 lg:w-16 ${a.pos}`}
+            >
+              <Arrow
+                className={`h-4 w-4 fill-current transition-transform duration-300 sm:h-5 sm:w-5 lg:h-6 lg:w-6 ${a.icon} ${a.dir > 0 ? 'group-hover:translate-x-0.5' : 'group-hover:-translate-x-0.5'}`}
+              />
+            </button>
+          ))}
+
           <Link
             to={site.levelTest.to}
             className="absolute -bottom-[72px] right-4 z-10 transition-transform hover:scale-105 sm:-bottom-12 lg:-bottom-14 lg:right-12"
@@ -104,13 +125,39 @@ export default function Hero({ ready }) {
           </Link>
         </div>
 
-        <StepControl
-          count={banners.length}
-          index={step}
-          onChange={setStep}
-          label="Duyuru kaydırıcısı"
-          className="!w-[177px]"
-        />
+        <div className="flex items-center gap-3" role="group" aria-label="Duyuru seçimi">
+          <style>{'@keyframes hero-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}'}</style>
+          <span
+            className="mr-1 min-w-[3.5rem] text-sm font-medium tabular-nums text-white/80 lg:text-base"
+            aria-live="off"
+          >
+            {String(step + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+          </span>
+          {banners.map((b, i) => (
+            <button
+              key={b.src}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`${i + 1}. duyuruya git`}
+              aria-current={i === step}
+              className={`relative h-2.5 overflow-hidden rounded-full bg-white/30 transition-all duration-300 hover:bg-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${i === step ? 'w-14 lg:w-20' : 'w-2.5'}`}
+            >
+              {i === step && (
+                <span
+                  key={`${step}-${animate}`}
+                  className="absolute inset-0 origin-left rounded-full bg-flag"
+                  style={
+                    prefersReducedMotion()
+                      ? undefined
+                      : animate
+                        ? { animation: `hero-fill ${AUTOPLAY_MS}ms linear forwards` }
+                        : { transform: 'scaleX(1)' }
+                  }
+                />
+              )}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );
